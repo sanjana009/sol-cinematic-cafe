@@ -1,15 +1,20 @@
 import { useLayoutEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SiteHeader } from './SiteHeader'
 
 export function StudioPage() {
   const runwayRef = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger)
-    const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)', () => {
+    let disposed = false
+    let cleanup = () => {}
+    const isPhone = window.matchMedia('(max-width: 760px)').matches
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (isPhone || reducedMotion) return
+
+    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
+      if (disposed) return
+      gsap.registerPlugin(ScrollTrigger)
       const runway = runwayRef.current
       if (!runway) return
       const context = gsap.context(() => {
@@ -35,9 +40,27 @@ export function StudioPage() {
           .to('.runway-card--table', { xPercent: 60, yPercent: 14, autoAlpha: 0, duration: .2 }, .66)
           .to('.runway-doodle path', { strokeDashoffset: 0, duration: .26 }, .02)
       }, runway)
-      return () => context.revert()
+      let refreshFrame = 0
+      const refresh = () => {
+        cancelAnimationFrame(refreshFrame)
+        refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh())
+      }
+      window.addEventListener('resize', refresh, { passive: true })
+      window.addEventListener('orientationchange', refresh, { passive: true })
+      window.visualViewport?.addEventListener('resize', refresh, { passive: true })
+      ScrollTrigger.refresh()
+      cleanup = () => {
+        cancelAnimationFrame(refreshFrame)
+        window.removeEventListener('resize', refresh)
+        window.removeEventListener('orientationchange', refresh)
+        window.visualViewport?.removeEventListener('resize', refresh)
+        context.revert()
+      }
     })
-    return () => media.revert()
+    return () => {
+      disposed = true
+      cleanup()
+    }
   }, [])
 
   return <>
@@ -61,7 +84,7 @@ export function StudioPage() {
           <img src="/assets/editorial/cafe-table.webp" alt="Friends sharing coffee at a cafe table, concept image" />
           <figcaption>02 — Stay for the conversation</figcaption>
         </figure>
-        <div className="runway-copy runway-copy--middle" aria-hidden="true">
+        <div className="runway-copy runway-copy--middle">
           <p className="runway-label"><i /> A little room to land</p>
           <p className="runway-middle-line">The good part<br />is <em>being here.</em></p>
           <span className="runway-credit">Made slowly. Shared freely.</span>

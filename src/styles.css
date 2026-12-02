@@ -260,41 +260,52 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--butter); outlin
 @media (max-width: 760px) {
   :root { --gutter: clamp(1.15rem, 6vw, 2rem); }
   html { scroll-padding-top: 1rem; }
-  .brand-runway { height: 300svh; }
-  .brand-runway__stage { height: 100svh; min-height: 0; }
-  .site-header { height: 4.75rem; }
+  .brand-runway { height: auto; }
+  .brand-runway__stage { position: relative; display: flex; height: auto; min-height: 0; flex-direction: column; gap: 0; overflow: hidden; padding: 0 var(--gutter) 2rem; }
+  .brand-runway__stage::after { background: linear-gradient(180deg, rgb(26 17 12 / 24%), transparent 28%, rgb(26 17 12 / 28%)); }
+  .runway-photo { display: none; }
+  .site-header { position: relative; top: auto; right: auto; left: auto; width: calc(100% + 2 * var(--gutter)); height: 4.75rem; flex: 0 0 auto; margin: 0 calc(-1 * var(--gutter)) 1.2rem; }
   .brand-lockup { font-size: 1.55rem; }
   .brand-lockup span { font-size: .43rem; }
   .site-header__visit { padding: .62rem .65rem; font-size: .55rem; }
-  .runway-copy--opening { top: 46%; max-width: 82%; }
+  .runway-wordmark { top: 5.5rem; right: auto; left: 0; z-index: -1; font-size: 66vw; }
+  .runway-copy { position: relative; top: auto; right: auto; bottom: auto; left: auto; width: 100%; max-width: none; }
+  .runway-copy--opening { display: flex; min-height: 36svh; flex-direction: column; justify-content: center; padding: 1rem 0 2rem; }
+  .runway-copy--middle, .runway-copy--final { display: block; }
+  .runway-label { margin-bottom: .85rem; font-size: .58rem; }
   .runway-copy--opening h1 { font-size: clamp(2.7rem, 10vw, 4.6rem); }
-  .runway-card--beans { top: 19%; right: 6%; width: 33%; height: 22%; }
-  .runway-card--table { right: 30%; bottom: 8%; width: 39%; height: 22%; }
-  .runway-copy--middle { top: 39%; }
+  .runway-credit { margin-top: .9rem; font-size: .48rem; line-height: 1.6; }
+  .runway-card { position: relative; top: auto; right: auto; bottom: auto; left: auto; width: min(78%, 20rem); height: 25svh; min-height: 10rem; max-height: 17rem; flex: 0 0 auto; margin: 0 0 1.35rem auto; transform: rotate(2deg); }
+  .runway-card--table { width: min(72%, 18rem); margin: 0 auto 2rem 0; transform: rotate(-2deg); }
+  .runway-card figcaption { right: .6rem; bottom: .6rem; left: .6rem; padding: .45rem .55rem; font-size: .48rem; line-height: 1.45; letter-spacing: .08em; }
+  .runway-copy--middle { min-height: 36svh; margin: 0 calc(-1 * var(--gutter)); padding: 4rem var(--gutter); background: linear-gradient(135deg, #493023, #211711 76%); }
   .runway-middle-line { font-size: clamp(2.8rem, 10.5vw, 4.8rem); }
-  .runway-copy--final { top: 29%; }
+  .runway-copy--final { min-height: 42svh; margin: 0 calc(-1 * var(--gutter)); padding: 4rem var(--gutter) 3.5rem; background: linear-gradient(145deg, #342419, #211711 78%); }
   .runway-final-line { font-size: clamp(3.25rem, 11.5vw, 5.3rem); }
-  .runway-doodle { top: 15%; }
-  .visit-colophon { min-height: 54svh; }
+  .runway-cta { margin-top: 1.2rem; font-size: .62rem; }
+  .runway-doodle { top: 5.4rem; right: 8%; width: 5.5rem; }
+  .runway-edge, .runway-progress { position: relative; right: auto; bottom: auto; left: auto; flex: 0 0 auto; }
+  .runway-edge { max-width: 100%; margin-top: 1rem; font-size: .48rem; line-height: 1.6; }
+  .runway-progress { width: calc(100% + 2 * var(--gutter)); margin: 1rem calc(-1 * var(--gutter)) 0; }
+  .runway-progress { display: none; }
+  .runway-doodle path { stroke-dasharray: none; stroke-dashoffset: 0; }
+  .visit-colophon { min-height: auto; padding-top: 4rem; padding-bottom: 6rem; }
+  .visit-colophon h2 { font-size: clamp(3.3rem, 11vw, 4.4rem); }
+  .visit-colophon p { font-size: .9rem; }
+  .visit-colophon small { font-size: .52rem; line-height: 1.6; }
 }
 
 @media (max-width: 390px) {
-  .sequence__opening-copy { top: 36%; }
-  .sequence__opening-copy h1 { font-size: clamp(2.35rem, 10.4vw, 2.7rem); }
-  .sequence__caption { margin-top: 2.6rem; }
-  .runway-copy--opening { top: 45%; max-width: 86%; }
   .runway-copy--opening h1 { font-size: 2.55rem; }
-  .runway-credit { max-width: 100%; font-size: .46rem; }
-  .runway-card figcaption { font-size: .4rem; }
+  .runway-label { font-size: .53rem; }
+  .runway-credit { max-width: 100%; font-size: .45rem; }
+  .runway-card figcaption { font-size: .43rem; }
   .runway-final-line { font-size: 3.1rem; }
   .runway-edge { max-width: 78%; }
   .visit-colophon h2 { font-size: 3.55rem; }
 }
 
 @media (max-height: 700px) and (max-width: 760px) {
-  .runway-copy--opening { top: 43%; }
-  .runway-card--beans { top: 17%; height: 20%; }
-  .runway-card--table { bottom: 6%; height: 20%; }
-  .runway-copy--middle { top: 35%; }
-  .runway-copy--final { top: 26%; }
+  .runway-copy--opening { min-height: 34svh; }
+  .runway-card { height: 23svh; }
 }
