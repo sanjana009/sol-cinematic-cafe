@@ -7,10 +7,10 @@ export function StudioPage() {
   useLayoutEffect(() => {
     let disposed = false
     let cleanup = () => {}
-    const isPhone = window.matchMedia('(max-width: 760px)').matches
+    const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    if (isPhone || reducedMotion) return
+    if (isTouchDevice || reducedMotion) return
 
     void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
       if (disposed) return
@@ -48,12 +48,26 @@ export function StudioPage() {
       window.addEventListener('resize', refresh, { passive: true })
       window.addEventListener('orientationchange', refresh, { passive: true })
       window.visualViewport?.addEventListener('resize', refresh, { passive: true })
+      const media = Array.from(runway.querySelectorAll('img, video'))
+      media.forEach((asset) => {
+        asset.addEventListener('load', refresh, { once: true })
+        asset.addEventListener('loadeddata', refresh, { once: true })
+        asset.addEventListener('loadedmetadata', refresh, { once: true })
+        asset.addEventListener('error', refresh, { once: true })
+      })
+      void document.fonts?.ready.then(refresh)
       ScrollTrigger.refresh()
       cleanup = () => {
         cancelAnimationFrame(refreshFrame)
         window.removeEventListener('resize', refresh)
         window.removeEventListener('orientationchange', refresh)
         window.visualViewport?.removeEventListener('resize', refresh)
+        media.forEach((asset) => {
+          asset.removeEventListener('load', refresh)
+          asset.removeEventListener('loadeddata', refresh)
+          asset.removeEventListener('loadedmetadata', refresh)
+          asset.removeEventListener('error', refresh)
+        })
         context.revert()
       }
     })

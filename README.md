@@ -4,9 +4,9 @@ A cinematic, scroll-driven concept website for SŌL Coffee & Kitchen. The experi
 
 ## Highlights
 
-- Four-clip opening sequence with organic video masks and a skip control
-- Reduced-motion support that bypasses the opening film
-- Scroll-scrubbed brand presentation using GSAP and ScrollTrigger
+- Immediately visible SŌL branding and hero content
+- Desktop scroll-scrubbed brand presentation using GSAP and ScrollTrigger
+- Natural scrolling on touch devices, including landscape orientation
 - Responsive editorial layout with concept photography and video assets
 - Accessible controls, semantic page sections, and keyboard-friendly links
 
@@ -48,7 +48,7 @@ The production bundle is generated in `dist/`.
 ```text
 src/
   components/
-    CinematicSequence.tsx  # Opening video sequence and skip behavior
+    CinematicSequence.tsx  # Optional cinematic video sequence
     SiteHeader.tsx         # Navigation header
     StudioPage.tsx         # Scroll-driven brand runway and visit section
   App.tsx                  # Top-level page composition

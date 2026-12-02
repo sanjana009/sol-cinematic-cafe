@@ -113,7 +113,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--butter); outlin
 .visit-colophon > a span { padding-left: .7rem; color: var(--butter); }
 .visit-colophon small { position: absolute; right: var(--gutter); bottom: 1.2rem; left: var(--gutter); color: rgb(242 233 216 / 38%); font: .42rem var(--mono); letter-spacing: .03em; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
   .cinematic-sequence { display: none; }
   .cinematic-site { visibility: visible; clip-path: none; }
   .sequence__video { object-position: 57% center; }
@@ -205,7 +205,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--butter); outlin
 .visit-colophon > a { font-size: .72rem; }
 .visit-colophon small { font-size: .54rem; line-height: 1.6; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
   .sequence__opening-copy { top: 38%; width: calc(100% - 2 * var(--gutter)); }
   .sequence__opening-copy h1 { font-size: clamp(2.5rem, 10vw, 5rem); }
   .sequence__caption { margin-top: 3.8rem; }
@@ -257,7 +257,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--butter); outlin
 }
 
 /* Final phone overrides follow the editorial defaults above. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
   :root { --gutter: clamp(1.15rem, 6vw, 2rem); }
   html { scroll-padding-top: 1rem; }
   .brand-runway { height: auto; }
