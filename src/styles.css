@@ -28,7 +28,7 @@ p, h1, h2, figure { margin: 0; }
 ::selection { color: var(--espresso); background: var(--butter); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--butter); outline-offset: 4px; }
 
-.cinematic-site { position: relative; z-index: 1; visibility: hidden; clip-path: circle(0% at 52% 50%); }
+.cinematic-site { position: relative; z-index: 1; }
 .cinematic-site[inert] { pointer-events: none; }
 
 /* The opening film keeps the original reel's 17.13 second rhythm. */
@@ -114,6 +114,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--butter); outlin
 .visit-colophon small { position: absolute; right: var(--gutter); bottom: 1.2rem; left: var(--gutter); color: rgb(242 233 216 / 38%); font: .42rem var(--mono); letter-spacing: .03em; }
 
 @media (max-width: 760px) {
+  .cinematic-sequence { display: none; }
+  .cinematic-site { visibility: visible; clip-path: none; }
   .sequence__video { object-position: 57% center; }
   .sequence__opening-copy { top: 39%; width: calc(100% - 2 * var(--gutter)); }
   .sequence__opening-copy h1 { font-size: clamp(3.5rem, 12vw, 6rem); }
@@ -252,4 +254,47 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--butter); outlin
 
 @media (prefers-reduced-motion: reduce) {
   .runway-doodle path { stroke-dasharray: none !important; stroke-dashoffset: 0 !important; }
+}
+
+/* Final phone overrides follow the editorial defaults above. */
+@media (max-width: 760px) {
+  :root { --gutter: clamp(1.15rem, 6vw, 2rem); }
+  html { scroll-padding-top: 1rem; }
+  .brand-runway { height: 300svh; }
+  .brand-runway__stage { height: 100svh; min-height: 0; }
+  .site-header { height: 4.75rem; }
+  .brand-lockup { font-size: 1.55rem; }
+  .brand-lockup span { font-size: .43rem; }
+  .site-header__visit { padding: .62rem .65rem; font-size: .55rem; }
+  .runway-copy--opening { top: 46%; max-width: 82%; }
+  .runway-copy--opening h1 { font-size: clamp(2.7rem, 10vw, 4.6rem); }
+  .runway-card--beans { top: 19%; right: 6%; width: 33%; height: 22%; }
+  .runway-card--table { right: 30%; bottom: 8%; width: 39%; height: 22%; }
+  .runway-copy--middle { top: 39%; }
+  .runway-middle-line { font-size: clamp(2.8rem, 10.5vw, 4.8rem); }
+  .runway-copy--final { top: 29%; }
+  .runway-final-line { font-size: clamp(3.25rem, 11.5vw, 5.3rem); }
+  .runway-doodle { top: 15%; }
+  .visit-colophon { min-height: 54svh; }
+}
+
+@media (max-width: 390px) {
+  .sequence__opening-copy { top: 36%; }
+  .sequence__opening-copy h1 { font-size: clamp(2.35rem, 10.4vw, 2.7rem); }
+  .sequence__caption { margin-top: 2.6rem; }
+  .runway-copy--opening { top: 45%; max-width: 86%; }
+  .runway-copy--opening h1 { font-size: 2.55rem; }
+  .runway-credit { max-width: 100%; font-size: .46rem; }
+  .runway-card figcaption { font-size: .4rem; }
+  .runway-final-line { font-size: 3.1rem; }
+  .runway-edge { max-width: 78%; }
+  .visit-colophon h2 { font-size: 3.55rem; }
+}
+
+@media (max-height: 700px) and (max-width: 760px) {
+  .runway-copy--opening { top: 43%; }
+  .runway-card--beans { top: 17%; height: 20%; }
+  .runway-card--table { bottom: 6%; height: 20%; }
+  .runway-copy--middle { top: 35%; }
+  .runway-copy--final { top: 26%; }
 }

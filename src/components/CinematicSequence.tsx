@@ -4,6 +4,7 @@ import { gsap } from 'gsap'
 const reelDuration = 17.13
 
 export function CinematicSequence() {
+  const videoPreload = window.matchMedia('(max-width: 760px)').matches ? 'none' : 'metadata'
   const rootRef = useRef<HTMLDivElement>(null)
   const macroRef = useRef<HTMLVideoElement>(null)
   const pourRef = useRef<HTMLVideoElement>(null)
@@ -28,10 +29,9 @@ export function CinematicSequence() {
     let cancelled = false
     const initialOverflow = document.documentElement.style.overflow
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const compactScreen = window.matchMedia('(max-width: 760px)')
 
     const revealWebsite = () => {
-      main.style.visibility = 'visible'
-      main.inert = false
       document.documentElement.style.overflow = initialOverflow
     }
     const stopAndReveal = () => {
@@ -43,13 +43,13 @@ export function CinematicSequence() {
       revealWebsite()
     }
     skipRef.current = stopAndReveal
-    main.inert = true
-    main.style.visibility = 'hidden'
     document.documentElement.style.overflow = 'hidden'
 
-    if (motionPreference.matches) {
+    // Keep the four-clip opening film off phones: mobile browsers otherwise
+    // fetch several large videos before the page becomes interactive.
+    if (motionPreference.matches || compactScreen.matches) {
       stopAndReveal()
-      return () => { main.style.visibility = ''; main.inert = false; document.documentElement.style.overflow = initialOverflow }
+      return () => { document.documentElement.style.overflow = initialOverflow }
     }
 
     const onMotionChange = () => { if (motionPreference.matches) stopAndReveal() }
@@ -113,27 +113,12 @@ export function CinematicSequence() {
       videos.forEach((video) => video?.addEventListener('error', stopAndReveal, { once: true }))
     }
 
-    let pending = videos.filter((video) => !video || video.readyState < 1 || !Number.isFinite(video.duration)).length
-    let failed = false
-    const cleanups: Array<() => void> = []
-    const start = () => {
-      if (cancelled) return
-      if (failed) { stopAndReveal(); return }
-      build()
-    }
-    if (pending === 0) start()
-    else videos.forEach((video) => {
-      if (!video || (video.readyState >= 1 && Number.isFinite(video.duration))) return
-      const ready = () => { pending -= 1; if (pending === 0) start() }
-      const fail = () => { failed = true; pending -= 1; if (pending === 0) start() }
-      video.addEventListener('loadedmetadata', ready, { once: true })
-      video.addEventListener('error', fail, { once: true })
-      cleanups.push(() => { video.removeEventListener('loadedmetadata', ready); video.removeEventListener('error', fail) })
-    })
+    // Start the sequence from its poster frames immediately. Video metadata is
+    // optional; waiting for all clips can leave the page covered indefinitely.
+    build()
 
     return () => {
       disposed = true
-      cleanups.forEach((cleanup) => cleanup())
       motionPreference.removeEventListener('change', onMotionChange)
       videos.forEach((video) => {
         video?.pause()
@@ -141,8 +126,6 @@ export function CinematicSequence() {
       })
       timelineRef.current?.kill()
       timelineRef.current = null
-      main.style.visibility = ''
-      main.inert = false
       document.documentElement.style.overflow = initialOverflow
       skipRef.current = () => {}
     }
@@ -150,10 +133,10 @@ export function CinematicSequence() {
 
   return (
     <div className="cinematic-sequence" ref={rootRef}>
-      <video ref={macroRef} className="sequence__video sequence__video--macro" muted playsInline preload="metadata" poster="/assets/editorial/espresso-story.webp" aria-hidden="true"><source src="/assets/coffee-closeup.mp4" type="video/mp4" /></video>
-      <video ref={pourRef} className="sequence__video sequence__video--pour" muted playsInline preload="metadata" poster="/assets/site/latte-art.jpg" aria-hidden="true"><source src="/assets/Latte%20art.mp4" type="video/mp4" /></video>
-      <video ref={trayRef} className="sequence__video sequence__video--tray" muted playsInline preload="metadata" poster="/assets/site/barista-tray.jpg" aria-hidden="true"><source src="/assets/barista-tray.mp4" type="video/mp4" /></video>
-      <video ref={serveRef} className="sequence__video sequence__video--serve" muted playsInline preload="metadata" poster="/assets/site/cafe-service.jpg" aria-hidden="true"><source src="/assets/coffee-serving.mp4" type="video/mp4" /></video>
+      <video ref={macroRef} className="sequence__video sequence__video--macro" muted playsInline preload={videoPreload} poster="/assets/editorial/espresso-story.webp" aria-hidden="true"><source src="/assets/coffee-closeup.mp4" type="video/mp4" /></video>
+      <video ref={pourRef} className="sequence__video sequence__video--pour" muted playsInline preload={videoPreload} poster="/assets/site/latte-art.jpg" aria-hidden="true"><source src="/assets/Latte%20art.mp4" type="video/mp4" /></video>
+      <video ref={trayRef} className="sequence__video sequence__video--tray" muted playsInline preload={videoPreload} poster="/assets/site/barista-tray.jpg" aria-hidden="true"><source src="/assets/barista-tray.mp4" type="video/mp4" /></video>
+      <video ref={serveRef} className="sequence__video sequence__video--serve" muted playsInline preload={videoPreload} poster="/assets/site/cafe-service.jpg" aria-hidden="true"><source src="/assets/coffee-serving.mp4" type="video/mp4" /></video>
       <div className="sequence__grade" />
       <div className="sequence__grain" />
       <div className="sequence__opening-copy" ref={titleRef}>
