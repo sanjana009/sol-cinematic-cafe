@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "gsap": "file:../../N6CCD~1.SRI/AppData/Local/Temp/gsap-3.15.0.tgz",
+    "gsap": "3.15.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
