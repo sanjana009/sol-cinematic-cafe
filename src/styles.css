@@ -309,3 +309,77 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--butter); outlin
   .runway-copy--opening { min-height: 34svh; }
   .runway-card { height: 23svh; }
 }
+
+/* Phone spacing and safe text edges, kept separate from the desktop composition. */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .site-header { margin-bottom: 1.6rem; }
+  .runway-copy--opening {
+    min-height: 0;
+    padding: 5.25rem 0 2.5rem;
+  }
+  .runway-copy--opening h1,
+  .runway-middle-line,
+  .runway-final-line,
+  .visit-colophon h2 {
+    line-height: 1.02;
+    padding: 0 .04em .12em 0;
+    overflow: visible;
+  }
+  .runway-label { max-width: 100%; line-height: 1.6; }
+  .runway-credit { max-width: 100%; line-height: 1.7; }
+  .runway-doodle { top: 5rem; right: 7%; width: 4.6rem; }
+  .runway-card { margin-bottom: 2rem; }
+  .runway-card--beans img { object-position: center 61%; }
+  .runway-card--table img { object-position: center 48%; }
+  .runway-copy--middle {
+    min-height: 0;
+    margin-top: .5rem;
+    margin-bottom: 1.5rem;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+    background: linear-gradient(180deg, #211711 0%, #493023 24%, #342419 76%, #211711 100%);
+  }
+  .runway-copy--final {
+    min-height: 0;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+    background: linear-gradient(180deg, #211711 0%, #342419 25%, #493023 72%, #211711 100%);
+  }
+  .runway-middle-line,
+  .runway-final-line { max-width: 100%; }
+  .runway-cta { max-width: 100%; line-height: 1.5; }
+  .visit-colophon {
+    padding-top: 5rem;
+    padding-bottom: 4rem;
+    background: linear-gradient(180deg, #342419, #211711 18rem);
+  }
+  .visit-colophon h2 { max-width: 100%; }
+  .visit-colophon small {
+    position: static;
+    margin-top: 3rem;
+    line-height: 1.7;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
+  .site-header { height: 4rem; margin-bottom: .75rem; }
+  .brand-lockup { font-size: 1.35rem; }
+  .site-header__visit { padding: .45rem .6rem; }
+  .runway-doodle { top: 4.2rem; right: 6%; width: 3.6rem; }
+  .runway-copy--opening { padding: 4rem 0 2rem; }
+  .runway-copy--opening h1 { font-size: clamp(2.5rem, 9svh, 3.6rem); }
+  .runway-label { margin-bottom: .55rem; font-size: .52rem; }
+  .runway-credit { margin-top: .65rem; font-size: .46rem; }
+  .runway-card {
+    width: min(70%, 30rem);
+    height: clamp(9rem, 48svh, 13rem);
+    min-height: 0;
+    margin-bottom: 1.5rem;
+  }
+  .runway-card--table { width: min(64%, 27rem); }
+  .runway-copy--middle,
+  .runway-copy--final { padding-top: 3rem; padding-bottom: 3rem; }
+  .runway-middle-line { font-size: clamp(2.7rem, 9svh, 4rem); }
+  .runway-final-line { font-size: clamp(3rem, 10svh, 4.5rem); }
+  .visit-colophon h2 { font-size: clamp(3rem, 10svh, 4.5rem); }
+}
