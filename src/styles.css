@@ -383,3 +383,55 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--butter); outlin
   .runway-final-line { font-size: clamp(3rem, 10svh, 4.5rem); }
   .visit-colophon h2 { font-size: clamp(3rem, 10svh, 4.5rem); }
 }
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  .runway-copy--middle,
+  .runway-copy--final,
+  .visit-colophon {
+    transition: transform 700ms cubic-bezier(.2, .7, .2, 1);
+    transform: translate3d(0, .55rem, 0);
+  }
+  .runway-copy--middle.mobile-in-view,
+  .runway-copy--final.mobile-in-view,
+  .visit-colophon.mobile-in-view { transform: translate3d(0, 0, 0); }
+
+  .runway-card img {
+    transform: scale(1.035);
+    transition: transform 900ms cubic-bezier(.2, .7, .2, 1);
+    backface-visibility: hidden;
+  }
+  .runway-card.mobile-in-view img { transform: scale(1); }
+
+  .runway-doodle {
+    transition: transform 800ms cubic-bezier(.2, .7, .2, 1);
+    transform: rotate(-8deg) translate3d(0, .3rem, 0);
+  }
+  .runway-doodle.mobile-in-view { transform: rotate(-3deg) translate3d(0, 0, 0); }
+
+  .site-header__visit,
+  .runway-cta,
+  .visit-colophon > a {
+    transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .site-header__visit:active,
+  .runway-cta:active,
+  .visit-colophon > a:active { transform: scale(.97); }
+
+  .runway-card { -webkit-tap-highlight-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runway-copy--middle,
+  .runway-copy--final,
+  .visit-colophon,
+  .runway-card img,
+  .runway-doodle,
+  .site-header__visit,
+  .runway-cta,
+  .visit-colophon > a {
+    transform: none !important;
+    transition: none !important;
+  }
+}

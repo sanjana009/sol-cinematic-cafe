@@ -1,8 +1,28 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { SiteHeader } from './SiteHeader'
 
 export function StudioPage() {
   const runwayRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const touchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!touchDevice || reducedMotion || !('IntersectionObserver' in window)) return
+
+    const targets = document.querySelectorAll<HTMLElement>(
+      '.runway-copy--middle, .runway-copy--final, .runway-card, .runway-doodle, .visit-colophon',
+    )
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        entry.target.classList.add('mobile-in-view')
+        observer.unobserve(entry.target)
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+
+    targets.forEach((target) => observer.observe(target))
+    return () => observer.disconnect()
+  }, [])
 
   useLayoutEffect(() => {
     let disposed = false
