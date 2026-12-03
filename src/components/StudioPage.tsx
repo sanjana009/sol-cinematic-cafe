@@ -81,8 +81,8 @@ export function StudioPage() {
     <section className="brand-runway" id="top" ref={runwayRef} aria-label="A moving SŌL brand film">
       <div className="brand-runway__stage">
         <div className="runway-color" />
-        <img className="runway-photo runway-photo--interior" src="/assets/editorial/interior.webp" alt="Concept image of the SŌL coffee bar in afternoon light" />
-        <img className="runway-photo runway-photo--exterior" src="/assets/editorial/exterior.webp" alt="Concept image of a neighborhood cafe exterior and seating" />
+        <img className="runway-photo runway-photo--interior" loading="lazy" decoding="async" src="/assets/editorial/interior.webp" alt="Concept image of the SŌL coffee bar in afternoon light" />
+        <img className="runway-photo runway-photo--exterior" loading="lazy" decoding="async" src="/assets/editorial/exterior.webp" alt="Concept image of a neighborhood cafe exterior and seating" />
         <SiteHeader />
         <span className="runway-wordmark" aria-hidden="true">SŌL</span>
         <div className="runway-copy runway-copy--opening">
@@ -91,11 +91,11 @@ export function StudioPage() {
           <span className="runway-credit">Specialty coffee &amp; kitchen <b>·</b> SŌL / 001</span>
         </div>
         <figure className="runway-card runway-card--beans">
-          <img src="/assets/editorial/coffee-beans.webp" alt="Coffee beans beside a hand grinder, concept image" />
+          <img src="/assets/editorial/coffee-beans.webp" alt="Coffee beans beside a hand grinder, concept image" fetchPriority="high" decoding="async" />
           <figcaption>01 — The first small ritual</figcaption>
         </figure>
         <figure className="runway-card runway-card--table">
-          <img src="/assets/editorial/cafe-table.webp" alt="Friends sharing coffee at a cafe table, concept image" />
+          <img src="/assets/editorial/cafe-table.webp" alt="Friends sharing coffee at a cafe table, concept image" loading="lazy" decoding="async" />
           <figcaption>02 — Stay for the conversation</figcaption>
         </figure>
         <div className="runway-copy runway-copy--middle">
